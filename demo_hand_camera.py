@@ -96,7 +96,7 @@ while hasFrame:
             
             # 显示左右手信息
             # handed2 > 0.5 表示右手，< 0.5 表示左手
-            hand_type = "Right" if hand_label > 0.5 else "Left"
+            hand_type = "Right" if hand_label > 0.5 else "Left)"
             confidence = hand_label.item() if hand_label > 0.5 else (1 - hand_label.item())
             
             # 在手腕位置（landmark 0）上方显示文字

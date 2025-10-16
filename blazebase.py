@@ -282,12 +282,12 @@ class BlazeDetector(BlazeBase):
         with torch.no_grad():
             out = self.__call__(x)
 
-        # 将 out[0] 和 out[1] 存储为 json 文件
-        import json
-        with open('out_0.json', 'w') as f:
-            json.dump(out[0].tolist(), f)
-        with open('out_1.json', 'w') as f:
-            json.dump(out[1].tolist(), f)
+        # # 将 out[0] 和 out[1] 存储为 json 文件
+        # import json
+        # with open('out_0.json', 'w') as f:
+        #     json.dump(out[0].tolist(), f)
+        # with open('out_1.json', 'w') as f:
+        #     json.dump(out[1].tolist(), f)
         
         # 3. Postprocess the raw predictions:
         detections = self._tensors_to_detections(out[0], out[1], self.anchors)
@@ -371,18 +371,18 @@ class BlazeDetector(BlazeBase):
         
         detection_boxes = self._decode_boxes(raw_box_tensor, anchors)
 
-        # 将 detection_boxes 存储为 json 文件
-        import json
-        with open('detection_boxes.json', 'w') as f:
-            json.dump(detection_boxes.tolist(), f)
+        # # 将 detection_boxes 存储为 json 文件
+        # import json
+        # with open('detection_boxes.json', 'w') as f:
+        #     json.dump(detection_boxes.tolist(), f)
         
         thresh = self.score_clipping_thresh
         raw_score_tensor = raw_score_tensor.clamp(-thresh, thresh)
         detection_scores = raw_score_tensor.sigmoid().squeeze(dim=-1)
 
-        # 将 detection_scores 存储为 json 文件
-        with open('detection_scores.json', 'w') as f:
-            json.dump(detection_scores.tolist(), f)
+        # # 将 detection_scores 存储为 json 文件
+        # with open('detection_scores.json', 'w') as f:
+        #     json.dump(detection_scores.tolist(), f)
         
         # Note: we stripped off the last dimension from the scores tensor
         # because there is only has one class. Now we can simply use a mask
